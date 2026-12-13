@@ -1,0 +1,27 @@
+
+# =============== EMPLOYER,JOBSEEKER REGISTRATION ===============
+
+
+# api call for employer registration
+###
+POST http://127.0.0.1:8000/accounts/employer/
+Content-Type: application/json
+
+{
+    "username":"infosys",
+    "email":"infosys@gmail.com",
+    "password":"infosys123",
+    "phone":789456123
+}
+
+# api call for jobseeker registration
+###
+POST http://127.0.0.1:8000/accounts/jobseeker/
+Content-Type: application/json
+
+{
+    "username":"muhasina",
+    "email":"muhasina@gmail.com",
+    "password":"muhasina123",
+    "phone":789456174
+}
