@@ -25,3 +25,44 @@ Content-Type: application/json
     "password":"muhasina123",
     "phone":789456174
 }
+
+# api call for token authentication
+###
+POST http://127.0.0.1:8000/accounts/token/
+Content-Type: application/json
+
+{
+    "username":"infosys",
+    "password":"infosys123"
+}
+
+# api call for jwt access token
+###
+POST http://127.0.0.1:8000/accounts/jwt/access/
+Content-Type: application/json
+
+{
+    "username":"muhasina",
+    "password":"muhasina123"
+}
+
+# api call for jwt refresh token
+###
+POST http://127.0.0.1:8000/accounts/jwt/refresh/
+Content-Type: application/json
+
+{
+    "refresh":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NzQzNzQyNiwiaWF0IjoxNzk3MzUxMDI2LCJqdGkiOiI3MGExZTZjYTM2YmE0ZWNkOTFjNjU4ZmQwODNiZmYyNSIsInVzZXJfaWQiOiIyIn0.gr_OHz5yJMNOsoY4rv5C4Nek-FWC5I8rC9eNgOx47XA"
+}
+
+# api call for employer profile listing
+###
+GET http://127.0.0.1:8000/accounts/employer/profile/list/
+Accept: application/json
+Authorization: Token edf9fbafd077e7e4ced57cd9af0f7c385ba242fc
+
+# api call for jobseeker profile listing
+###
+GET http://127.0.0.1:8000/accounts/jobseeker/profile/list/
+Accept: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MzUyMDg4LCJpYXQiOjE3OTczNTE3ODgsImp0aSI6ImZmMmRlMDYyMWQ4MzQ1MWViYTgzY2FkY2U3N2Q2YzVjIiwidXNlcl9pZCI6IjIifQ.uV0-3TkUuBqDAYQooMGMnaKs7_eHvor7hsrLmpQ1Kvw
