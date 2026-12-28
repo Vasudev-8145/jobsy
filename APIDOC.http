@@ -66,3 +66,67 @@ Authorization: Token edf9fbafd077e7e4ced57cd9af0f7c385ba242fc
 GET http://127.0.0.1:8000/accounts/jobseeker/profile/list/
 Accept: application/json
 Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MzUyMDg4LCJpYXQiOjE3OTczNTE3ODgsImp0aSI6ImZmMmRlMDYyMWQ4MzQ1MWViYTgzY2FkY2U3N2Q2YzVjIiwidXNlcl9pZCI6IjIifQ.uV0-3TkUuBqDAYQooMGMnaKs7_eHvor7hsrLmpQ1Kvw
+
+
+# ======================== WORKS MODEL =================================
+
+
+# api call for listing all jobs
+###
+GET http://127.0.0.1:8000/works/jobs/all/
+Accept: application/json
+Authorization: Token edf9fbafd077e7e4ced57cd9af0f7c385ba242fc
+
+# api call for adding jobs
+###
+POST http://127.0.0.1:8000/works/jobs/add/
+Content-Type: application/json
+Authorization: Token edf9fbafd077e7e4ced57cd9af0f7c385ba242fc
+
+{
+    "title":"sql developer",
+    "description":"looking for a dedicated sql developer",
+    "vaccancies":1,
+    "skills":"python,sql",
+    "qualification":"bsc,msc",
+    "salary":"22k-25k",
+    "location":"tvm",
+    "job_type":"part time",
+    "experience":"1 year",
+    "last_date":"2026-12-30"
+}
+
+# api call for retreiving one job
+###
+GET http://127.0.0.1:8000/works/jobs/1/one/
+Accept: application/json
+Authorization: Token edf9fbafd077e7e4ced57cd9af0f7c385ba242fc
+
+# api call for updating one job
+###
+PUT http://127.0.0.1:8000/works/jobs/1/
+Content-Type: application/json
+Authorization: Token edf9fbafd077e7e4ced57cd9af0f7c385ba242fc
+
+{
+  "id": 1,
+  "employer": "infosys",
+  "title": "python backend developer",
+  "description": "looking for a dedicated python backend developer",
+  "vaccancies": 5,
+  "skills": "python,django,drf,sql",
+  "qualification": "bsc,msc,btech,any cs related fields",
+  "salary": "20k-22k",
+  "location": "kochi",
+  "job_type": "internship",
+  "experience": "fresher,below 1 year experience",
+  "last_date": "2026-12-29",
+  "created_at": "2026-12-28T14:56:24.296359Z",
+  "updated_at": "2026-12-28T14:56:24.296359Z"
+}
+
+# api call for deleting one job
+###
+DELETE http://127.0.0.1:8000/works/jobs/4/
+Accept: application/json
+Authorization: Token edf9fbafd077e7e4ced57cd9af0f7c385ba242fc
