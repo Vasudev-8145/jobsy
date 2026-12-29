@@ -52,7 +52,7 @@ POST http://127.0.0.1:8000/accounts/jwt/refresh/
 Content-Type: application/json
 
 {
-    "refresh":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NzQzNzQyNiwiaWF0IjoxNzk3MzUxMDI2LCJqdGkiOiI3MGExZTZjYTM2YmE0ZWNkOTFjNjU4ZmQwODNiZmYyNSIsInVzZXJfaWQiOiIyIn0.gr_OHz5yJMNOsoY4rv5C4Nek-FWC5I8rC9eNgOx47XA"
+    "refresh":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5ODY0MjQzMiwiaWF0IjoxNzk4NTU2MDMyLCJqdGkiOiI3Nzk5ODE2NzJjMDM0ZTczOTc1YjEzNTFiZGI3NGFmNiIsInVzZXJfaWQiOiIyIn0.U7DmQAaCFcA8oQI7MJDKLRnPd87KFfRzmteWQ8XknnQ"
 }
 
 # api call for employer profile listing
@@ -130,3 +130,25 @@ Authorization: Token edf9fbafd077e7e4ced57cd9af0f7c385ba242fc
 DELETE http://127.0.0.1:8000/works/jobs/4/
 Accept: application/json
 Authorization: Token edf9fbafd077e7e4ced57cd9af0f7c385ba242fc
+
+
+# ======================== SUBMISSIONS MODEL =================================
+
+
+# api call for submitting applications
+###
+POST http://127.0.0.1:8000/submissions/jobs/2/application/
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk4NTU2MzMyLCJpYXQiOjE3OTg1NTYwMzIsImp0aSI6ImU0MzE0NmQyYjRkZTQwZWZiZmRlMjUwZmM2ZWMyOWYwIiwidXNlcl9pZCI6IjIifQ.k27_xGiRutdQXc2GOYFdzzIAK-9_VdNA7EYlvfz4U2E
+
+# api call for listing applications
+###
+GET http://127.0.0.1:8000/submissions/application/
+Accept: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk4NTU4MDc0LCJpYXQiOjE3OTg1NTc3NzQsImp0aSI6IjhjMTAxNzlmYmE1YjQ0YjJhMTkwZGI0ZGQ4YWQ3NmMyIiwidXNlcl9pZCI6IjIifQ.1N1049fSeI7hXkaCv3A4zW0IOJUcdwo2ZY-dAwiHy34
+
+# api call for retreiving application
+###
+GET http://127.0.0.1:8000/submissions/application/1/
+Accept: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk4NTU4MDc0LCJpYXQiOjE3OTg1NTc3NzQsImp0aSI6IjhjMTAxNzlmYmE1YjQ0YjJhMTkwZGI0ZGQ4YWQ3NmMyIiwidXNlcl9pZCI6IjIifQ.1N1049fSeI7hXkaCv3A4zW0IOJUcdwo2ZY-dAwiHy34

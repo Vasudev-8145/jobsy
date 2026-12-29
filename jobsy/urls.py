@@ -25,4 +25,7 @@ urlpatterns = [
 
     # route to works
     path("works/",include("works.urls")),
+
+    # route to submissions
+    path("submissions/",include("submissions.urls")),
 ]

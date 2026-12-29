@@ -40,6 +40,7 @@ INSTALLED_APPS = [
     'rest_framework',
     'accounts',
     'works',
+    'submissions',
     'rest_framework.authtoken',
     'rest_framework_simplejwt',
 ]
