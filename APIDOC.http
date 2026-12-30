@@ -32,8 +32,8 @@ POST http://127.0.0.1:8000/accounts/token/
 Content-Type: application/json
 
 {
-    "username":"infosys",
-    "password":"infosys123"
+    "username":"muhasina",
+    "password":"muhasina123"
 }
 
 # api call for jwt access token
@@ -52,7 +52,7 @@ POST http://127.0.0.1:8000/accounts/jwt/refresh/
 Content-Type: application/json
 
 {
-    "refresh":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5ODY0MjQzMiwiaWF0IjoxNzk4NTU2MDMyLCJqdGkiOiI3Nzk5ODE2NzJjMDM0ZTczOTc1YjEzNTFiZGI3NGFmNiIsInVzZXJfaWQiOiIyIn0.U7DmQAaCFcA8oQI7MJDKLRnPd87KFfRzmteWQ8XknnQ"
+    "refresh":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5ODcyNjc1MywiaWF0IjoxNzk4NjQwMzUzLCJqdGkiOiJlNzk0MGRmZTJkNzk0ODBkODI5NzZkNzY5NWNlNjFjYyIsInVzZXJfaWQiOiIyIn0.dXxcptPQYxr4S5VRodOs1hTQXU9bsO_E8j6eYePR17k"
 }
 
 # api call for employer profile listing
@@ -137,18 +137,28 @@ Authorization: Token edf9fbafd077e7e4ced57cd9af0f7c385ba242fc
 
 # api call for submitting applications
 ###
-POST http://127.0.0.1:8000/submissions/jobs/2/application/
+POST http://127.0.0.1:8000/submissions/jobs/1/application/
 Content-Type: application/json
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk4NTU2MzMyLCJpYXQiOjE3OTg1NTYwMzIsImp0aSI6ImU0MzE0NmQyYjRkZTQwZWZiZmRlMjUwZmM2ZWMyOWYwIiwidXNlcl9pZCI6IjIifQ.k27_xGiRutdQXc2GOYFdzzIAK-9_VdNA7EYlvfz4U2E
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk4NjQwNjUzLCJpYXQiOjE3OTg2NDAzNTMsImp0aSI6ImZmMDZkMjY2YmFlMDRmMTU5NjZjYWZiMDgzZTEwOGU3IiwidXNlcl9pZCI6IjIifQ.e9Aw3hQnslWBYyzKlb6b7x_psBXAYPdA2qzcLp4QW6c
 
 # api call for listing applications
 ###
 GET http://127.0.0.1:8000/submissions/application/
 Accept: application/json
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk4NTU4MDc0LCJpYXQiOjE3OTg1NTc3NzQsImp0aSI6IjhjMTAxNzlmYmE1YjQ0YjJhMTkwZGI0ZGQ4YWQ3NmMyIiwidXNlcl9pZCI6IjIifQ.1N1049fSeI7hXkaCv3A4zW0IOJUcdwo2ZY-dAwiHy34
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk4NjQyMjQxLCJpYXQiOjE3OTg2NDE5NDEsImp0aSI6ImM3MGU0NDgxYTJhNTRjMTFhMzRiYzNlN2Y3MGM3MWNkIiwidXNlcl9pZCI6IjIifQ.cpGTHJQj1Vs__YlZQwcDRD4mr77aBRG6GZ9NBVzCG-Q
 
 # api call for retreiving application
 ###
 GET http://127.0.0.1:8000/submissions/application/1/
 Accept: application/json
 Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk4NTU4MDc0LCJpYXQiOjE3OTg1NTc3NzQsImp0aSI6IjhjMTAxNzlmYmE1YjQ0YjJhMTkwZGI0ZGQ4YWQ3NmMyIiwidXNlcl9pZCI6IjIifQ.1N1049fSeI7hXkaCv3A4zW0IOJUcdwo2ZY-dAwiHy34
+
+# api call for updating application
+###
+PATCH http://127.0.0.1:8000/submissions/application/update/1/
+Content-Type: application/json
+Authorization: Token edf9fbafd077e7e4ced57cd9af0f7c385ba242fc
+
+{
+    "status":"shortlisted"
+}

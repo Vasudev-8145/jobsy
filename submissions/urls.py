@@ -4,6 +4,7 @@ from django.urls import path
 from submissions.views import ApplicationSubmissionView
 from submissions.views import ApplicationsListView
 from submissions.views import ApplicationRetrieveView
+from submissions.views import ApplicationUpdateView
 
 urlpatterns = [
 
@@ -15,4 +16,7 @@ urlpatterns = [
 
     # route for retreiving applications
     path("application/<int:pk>/",ApplicationRetrieveView.as_view()),
+
+    # route for updating application
+    path("application/update/<int:pk>/",ApplicationUpdateView.as_view())
 ]

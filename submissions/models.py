@@ -27,6 +27,20 @@ class Applications(models.Model):
 
         unique_together = ("job","jobseeker")
 
+    # class Meta:
+
+    #     constraints = [
+
+    #         models.UniqueConstraint(
+
+    #             fields=["job", "jobseeker"],
+
+    #             name="unique_job_application"
+
+    #         )
+
+    #     ]
+
     def __str__(self):
         return f"{self.jobseeker.username} - {self.job.title} ({self.status})"
     
