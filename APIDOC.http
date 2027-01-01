@@ -52,7 +52,7 @@ POST http://127.0.0.1:8000/accounts/jwt/refresh/
 Content-Type: application/json
 
 {
-    "refresh":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5ODcyNjc1MywiaWF0IjoxNzk4NjQwMzUzLCJqdGkiOiJlNzk0MGRmZTJkNzk0ODBkODI5NzZkNzY5NWNlNjFjYyIsInVzZXJfaWQiOiIyIn0.dXxcptPQYxr4S5VRodOs1hTQXU9bsO_E8j6eYePR17k"
+    "refresh":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5ODg5ODYzMiwiaWF0IjoxNzk4ODEyMjMyLCJqdGkiOiI3MTNkODE4ZWIxNjA0MTQzOGNlOTVjZWIyZjZmYmYwZSIsInVzZXJfaWQiOiIyIn0.7ofAUsUfML4V4VKaFd2gQhw2EwKdWevkT_ncxv_9ozE"
 }
 
 # api call for employer profile listing
@@ -130,6 +130,12 @@ Authorization: Token edf9fbafd077e7e4ced57cd9af0f7c385ba242fc
 DELETE http://127.0.0.1:8000/works/jobs/4/
 Accept: application/json
 Authorization: Token edf9fbafd077e7e4ced57cd9af0f7c385ba242fc
+
+# api call for filtering jobs
+###
+GET http://127.0.0.1:8000/works/jobs/filter/?job_type=internship
+Accept: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk4ODEyNTMyLCJpYXQiOjE3OTg4MTIyMzIsImp0aSI6IjA3NDA2ZWM4ZTUxNzQwY2Q5YTJkZWNjM2IzNmEwMDk3IiwidXNlcl9pZCI6IjIifQ.uXwPxMDE_OEYRaenM4a1Z3P4kszxqsEOKxSEOQiI-iE
 
 
 # ======================== SUBMISSIONS MODEL =================================

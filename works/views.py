@@ -5,6 +5,8 @@ from rest_framework.generics import ListAPIView,CreateAPIView,RetrieveAPIView
 from rest_framework.response import Response
 from rest_framework import authentication,permissions
 
+from rest_framework_simplejwt.authentication import JWTAuthentication
+
 from works.models import Jobs
 from works.serializers import JobSerializer
 from works.permissions import IsEmployerUser
@@ -73,4 +75,44 @@ class JobsUpdateDeleteView(APIView):
         instance.delete()
 
         return Response({"message":"deleted"})
+
+class JobsFilterView(ListAPIView):
+
+    authentication_classes = [JWTAuthentication]
+    permission_classes = [permissions.IsAuthenticated]
+
+    serializer_class = JobSerializer
+
+    def get_queryset(self):
+
+        qs = Jobs.objects.all()
+
+        query_parameters = self.request.query_params
+
+        if "title" in query_parameters:
+
+            title = query_parameters.get("title")
+
+            qs = qs.filter(title__iexact=title)
+
+        if "skills" in query_parameters:
+
+            skills = query_parameters.get("skills")
+
+            qs = qs.filter(skills__iexact=skills)
+
+        if "location" in query_parameters:
+
+            location = query_parameters.get("location")
+
+            qs = qs.filter(location__iexact=location)
+
+        if "job_type" in query_parameters:
+
+            job_type = query_parameters.get("job_type")
+
+            qs = qs.filter(job_type__iexact=job_type)
+
+        return qs
+
     

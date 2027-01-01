@@ -5,6 +5,7 @@ from works.views import JobsListView
 from works.views import JobsCreateView
 from works.views import JobsRetrieveView
 from works.views import JobsUpdateDeleteView
+from works.views import JobsFilterView
 
 urlpatterns = [
 
@@ -19,4 +20,7 @@ urlpatterns = [
 
     # route for updating job
     path("jobs/<int:pk>/",JobsUpdateDeleteView.as_view()),
+
+    # route for filtering jobs
+    path("jobs/filter/",JobsFilterView.as_view()),
 ]

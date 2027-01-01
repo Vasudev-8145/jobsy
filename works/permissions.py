@@ -5,4 +5,4 @@ class IsEmployerUser(BasePermission):
 
     def has_object_permission(self, request, view, obj):
         return request.user == obj.employer
-    
+
